@@ -13,43 +13,30 @@ public class CameraUpDown : MonoBehaviour
 
     void Update()
     {
-        if(Input.GetKeyDown(KeyCode.W))
+        if(Input.GetKeyDown(KeyCode.W) && !card.cards.GetBool("up") && !camAnim.GetBool("shop"))
         {
-            if(card.cards.GetBool("up") == false)
-            {
-                camAnim.SetBool("up", !camAnim.GetBool("up"));
-            } 
+            camAnim.SetBool("up", !camAnim.GetBool("up"));
+            camAnim.SetBool("right", false);
+            camAnim.SetBool("left", false);
         }
 
-        if(Input.GetKeyDown(KeyCode.D))
+        if(Input.GetKeyDown(KeyCode.D) && !card.cards.GetBool("up"))
         {
-            if(!card.cards.GetBool("up"))
+            if(!camAnim.GetBool("up"))
             {
-                if(!camAnim.GetBool("up"))
-                {
-                    camAnim.SetBool("shop", !camAnim.GetBool("shop"));
-                }
-                else
-                {
-                    camAnim.SetBool("right", true);
-                }
+                camAnim.SetBool("shop", !camAnim.GetBool("shop"));
+            }
+            else
+            {
+                camAnim.SetBool("left", false);
+                camAnim.SetBool("right", !camAnim.GetBool("right"));
             }
         }
-        if(Input.GetKeyUp(KeyCode.D) && camAnim.GetBool("right"))
+
+        if(Input.GetKeyDown(KeyCode.A) && !card.cards.GetBool("up") && camAnim.GetBool("up"))
         {
             camAnim.SetBool("right", false);
-        }
-
-        if(Input.GetKeyDown(KeyCode.A))
-        {
-            if(!card.cards.GetBool("up") && camAnim.GetBool("up"))
-            {
-                camAnim.SetBool("left", true);
-            }
-        }
-        if(Input.GetKeyUp(KeyCode.A) && camAnim.GetBool("left"))
-        {
-            camAnim.SetBool("left", false);
+            camAnim.SetBool("left", !camAnim.GetBool("left"));
         }
     }
 }

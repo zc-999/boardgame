@@ -20,7 +20,7 @@ public class CardsUpDown : MonoBehaviour
         {
             if(!control.cardNotShow)
             {
-                if(cam.camAnim.GetBool("up") == false)
+                if(cam.camAnim.GetBool("up") == false && cam.camAnim.GetBool("shop") == false)
                 {
                     if(Input.GetKeyDown(KeyCode.S))
                     {
